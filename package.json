@@ -16,7 +16,9 @@
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon --exec tsx src/app.ts"
+    "dev": "nodemon --exec tsx src/app.ts",
+    "worker": "nodemon --exec tsx src/modules/worker/reminder.worker.ts",
+    "test:email": "tsx test-email.ts"
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",

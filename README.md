@@ -67,23 +67,23 @@ The **Opportunity Tracker & Reminder Service** helps students and professionals 
 
 ```mermaid
 flowchart TD
-    User([User / Client]) -->|POST /api/v1/opportunities| API[Express API Server]
-    API -->|Save Opportunity| DB[(PostgreSQL Database)]
-    API -->|scheduleReminder()| Queue[BullMQ 'reminders' Queue]
-    Queue -->|Delayed Job| Redis[(Redis Store)]
+    User(["User / Client"]) -->|"POST /api/v1/opportunities"| API["Express API Server"]
+    API -->|"Save Opportunity"| DB[("PostgreSQL Database")]
+    API -->|"scheduleReminder()"| Queue["BullMQ reminders Queue"]
+    Queue -->|"Delayed Job"| Redis[("Redis Store")]
 
-    subgraph Background Processing
-        Redis -->|Job Ready (5 Days Before Deadline)| Worker[Reminder Worker]
-        Worker -->|1. Validate User & Opportunity| DB
-        Worker -->|2. Create Notification (PENDING)| DB
-        Worker -->|3. sendEmail()| SMTP[Nodemailer / SMTP Server]
-        SMTP -->|Deliver Message| Inbox([Recipient Email Inbox])
-        Worker -->|4. Update Notification (SENT)| DB
+    subgraph Background["Background Processing"]
+        Redis -->|"Job Ready (5 Days Before Deadline)"| Worker["Reminder Worker"]
+        Worker -->|"1. Validate User and Opportunity"| DB
+        Worker -->|"2. Create Notification (PENDING)"| DB
+        Worker -->|"3. sendEmail()"| SMTP["Nodemailer / SMTP Server"]
+        SMTP -->|"Deliver Message"| Inbox(["Recipient Email Inbox"])
+        Worker -->|"4. Update Notification (SENT)"| DB
     end
 
-    User -->|PATCH /api/v1/:id/status (APPLIED)| API
-    API -->|cancelReminder()| Queue
-    Queue -->|Remove Job| Redis
+    User -->|"PATCH /api/v1/:id/status (APPLIED)"| API
+    API -->|"cancelReminder()"| Queue
+    Queue -->|"Remove Job"| Redis
 ```
 
 ---

@@ -1,10 +1,6 @@
 import { Queue } from "bullmq";
-import { Redis } from 'ioredis';
-import { env } from "node:process";
+import { redisConnectionOptions } from "../../lib/redis.js";
 
-export const reminderQueue = new Queue('reminders',
-    {
-        connection:{url: env.REDIS_URL}
-    })
-
-    
+export const reminderQueue = new Queue('reminders', {
+    connection: redisConnectionOptions,
+});

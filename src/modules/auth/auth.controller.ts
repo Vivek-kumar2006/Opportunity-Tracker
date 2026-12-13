@@ -9,6 +9,7 @@ import {
 } from '../../utils/jwt.js';
 import jwt,{JwtPayload} from "jsonwebtoken";
 import { blackListToken } from './auth.blacklist.js'
+import { sendWelcomeEmail } from '../worker/email.service.js';
 const REFRESH_COOKIE_PATH = '/auth/refresh';
 
 import { Request, Response, NextFunction } from 'express';
@@ -92,6 +93,12 @@ export const registerhandler = async (req: Request, res: Response, next: NextFun
                 email,
                 password: hashedPassword
             }
+        });
+
+        // Send welcome email asynchronously
+        sendWelcomeEmail(user.email, { userName: user.name }).catch((err: unknown) => {
+            const message = err instanceof Error ? err.message : String(err);
+            console.error('[Auth] Failed to send welcome email:', message);
         });
 
         return res.status(201).json({
