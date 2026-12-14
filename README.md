@@ -234,14 +234,19 @@ npm run test:email
 
 ## 📡 API Reference
 
-### Authentication (`/api/v1`)
+Interactive Swagger / OpenAPI documentation is available when the server is running:
+- **Swagger UI:** `http://localhost:5000/api-docs`
+- **OpenAPI JSON:** `http://localhost:5000/api-docs.json`
+
+### Authentication & User (`/api/v1`)
 
 | Method | Endpoint | Description | Auth Required |
 | :--- | :--- | :--- | :---: |
-| `POST` | `/register` | Register a new user (sends welcome email) | No |
-| `POST` | `/login` | Authenticate user & issue tokens | No |
-| `POST` | `/auth/refresh` | Issue new access token using refresh token | No |
+| `POST` | `/auth/register` | Register a new user (sends welcome email) | No |
+| `POST` | `/auth/login` | Authenticate user & issue tokens | No |
+| `POST` | `/refresh` | Issue new access token using refresh token | Yes |
 | `POST` | `/logout` | Invalidate refresh token & blacklist access token | Yes |
+| `POST` | `/user/getMyProfile` | Fetch current authenticated user profile | Yes |
 
 ### Opportunities (`/api/v1/opportunities` & `/api/v1`)
 
